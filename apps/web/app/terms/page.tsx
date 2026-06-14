@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms governing your use of SeatCheck.",
+  description: "The terms governing your use of SeatSonar.",
 };
 
 export default function Terms() {
@@ -13,14 +13,14 @@ export default function Terms() {
 
       <div className="mt-8 space-y-6 text-gray-300 leading-relaxed">
         <p>
-          SeatCheck is a free price comparison tool. By using SeatCheck you agree to these terms. If you
+          SeatSonar is a free price comparison tool. By using SeatSonar you agree to these terms. If you
           do not agree, please do not use the service.
         </p>
 
         <section>
           <h2 className="text-xl font-semibold text-white">Comparison information only</h2>
           <p className="mt-2">
-            SeatCheck displays ticket listing information aggregated from third-party marketplaces. We
+            SeatSonar displays ticket listing information aggregated from third-party marketplaces. We
             are not the seller. All purchases are completed on the third-party marketplace and are
             subject to that marketplace&apos;s terms, fees, and policies. We do not guarantee the
             availability, accuracy, or final price of any listing — prices and inventory change
@@ -31,7 +31,7 @@ export default function Terms() {
         <section>
           <h2 className="text-xl font-semibold text-white">No warranty</h2>
           <p className="mt-2">
-            SeatCheck is provided &quot;as is&quot; without warranties of any kind. We are not liable
+            SeatSonar is provided &quot;as is&quot; without warranties of any kind. We are not liable
             for any loss arising from purchases made on third-party marketplaces or from reliance on
             information shown here.
           </p>
@@ -40,7 +40,7 @@ export default function Terms() {
         <section>
           <h2 className="text-xl font-semibold text-white">Trademarks</h2>
           <p className="mt-2">
-            Marketplace names and logos are the property of their respective owners. SeatCheck is
+            Marketplace names and logos are the property of their respective owners. SeatSonar is
             independent and not affiliated with or endorsed by any marketplace.
           </p>
         </section>

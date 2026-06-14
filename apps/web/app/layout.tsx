@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 
-const SITE = "SeatCheck";
+const SITE = "SeatSonar";
 const DESCRIPTION =
   "Compare ticket prices across StubHub, SeatGeek, TickPick, Vivid Seats and more — all-in prices, by section and row. One search instead of six tabs.";
 
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <footer className="border-t border-white/10">
             <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-gray-500 flex flex-col sm:flex-row gap-4 justify-between">
-              <p>© {new Date().getFullYear()} SeatCheck. Not affiliated with any ticket marketplace.</p>
+              <p>© {new Date().getFullYear()} SeatSonar. Not affiliated with any ticket marketplace.</p>
               <nav className="flex gap-6">
                 <Link href="/affiliate-disclosure">Affiliate Disclosure</Link>
                 <Link href="/privacy">Privacy</Link>

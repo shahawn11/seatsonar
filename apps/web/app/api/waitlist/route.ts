@@ -54,9 +54,9 @@ export async function POST(req: NextRequest) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: process.env.WAITLIST_FROM ?? "SeatCheck <onboarding@resend.dev>",
+          from: process.env.WAITLIST_FROM ?? "SeatSonar <onboarding@resend.dev>",
           to: process.env.WAITLIST_NOTIFY_TO,
-          subject: "New SeatCheck waitlist signup",
+          subject: "New SeatSonar waitlist signup",
           text: `New signup: ${email}`,
         }),
       });

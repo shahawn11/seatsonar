@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How SeatCheck collects, uses, and protects your information.",
+  description: "How SeatSonar collects, uses, and protects your information.",
 };
 
 export default function Privacy() {
@@ -17,7 +17,7 @@ export default function Privacy() {
           <p className="mt-2">
             If you join our waitlist or set a price alert, we collect the <strong>email address</strong>{" "}
             you provide. We also collect basic, anonymized usage analytics (pages viewed, links
-            clicked) to understand how SeatCheck is used and improve it.
+            clicked) to understand how SeatSonar is used and improve it.
           </p>
         </section>
 
@@ -42,7 +42,7 @@ export default function Privacy() {
         <section>
           <h2 className="text-xl font-semibold text-white">Affiliate links & cookies</h2>
           <p className="mt-2">
-            SeatCheck uses affiliate links. When you click through to a marketplace, that marketplace
+            SeatSonar uses affiliate links. When you click through to a marketplace, that marketplace
             and its affiliate network may set cookies to attribute a resulting purchase. See our{" "}
             <a href="/affiliate-disclosure" className="text-brand-400">
               Affiliate Disclosure
@@ -62,7 +62,7 @@ export default function Privacy() {
         <section>
           <h2 className="text-xl font-semibold text-white">Contact</h2>
           <p className="mt-2">
-            Email <span className="text-brand-400">privacy@seatcheck.example</span> with any privacy
+            Email <span className="text-brand-400">privacy@seatsonar.com</span> with any privacy
             questions or requests.
           </p>
         </section>

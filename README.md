@@ -1,9 +1,9 @@
-# SeatCheck — Landing Page
+# SeatSonar — Landing Page
 
-Pre-launch landing page + waitlist for SeatCheck, a ticket price comparison platform.
+Pre-launch landing page + waitlist for SeatSonar, a ticket price comparison platform.
 This is the Week-0 deliverable: a credible public site that unblocks affiliate-program applications.
 
-See `SEATCHECK_PLAN.md` for the full product/architecture plan.
+See `SEATSONAR_PLAN.md` for the full product/architecture plan.
 
 ## Stack
 Next.js 14 (App Router) · TypeScript · Tailwind CSS · optional Neon Postgres + Resend for the waitlist.
@@ -40,5 +40,5 @@ npm start
 5. Use the live URL as your "platform" when applying to SeatGeek / TickPick / Vivid / StubHub affiliate programs.
 
 ## Notes
-- "SeatCheck" is a provisional name — confirm domain + trademark availability before printing it everywhere.
+- "SeatSonar" is a provisional name — confirm domain + trademark availability before printing it everywhere.
 - Replace `*.example` contact emails with your real address before launch.

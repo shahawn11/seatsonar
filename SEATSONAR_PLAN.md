@@ -1,6 +1,8 @@
-# SeatCheck — Ticket Price Comparison Platform
+# SeatSonar — Ticket Price Comparison Platform
 
-> Working name: **SeatCheck** (provisional — verify trademark/domain availability before committing).
+> Brand: **SeatSonar** · Domain: **seatsonar.com** (whois-available as of 2026-06-14 — register + run a
+> quick USPTO/TESS trademark check before launch). Tagline direction: "We listen to every marketplace
+> so you hear the best price." Positioning: real-time price tracking + alerts ("sonar") on all-in prices.
 > Source-of-truth planning doc. Last updated: 2026-06-14.
 
 ---
@@ -174,7 +176,7 @@ logic for mobile reuse.
 
 **Structure (Turborepo monorepo):**
 ```
-seatcheck/
+seatsonar/
   packages/
     core/      ← framework-agnostic TS: types, marketplace adapters, section/row
                  normalization, all-in pricing, price-history math, best-value algo
@@ -212,7 +214,7 @@ unvalidated app.
 
 - [x] Plan documented (this file).
 - [x] Landing page + waitlist + privacy + affiliate-disclosure + terms pages (built; Next.js build green).
-- [x] Turborepo monorepo (`packages/core` shared logic + `apps/web`); web consumes `@seatcheck/core`.
+- [x] Turborepo monorepo (`packages/core` shared logic + `apps/web`); web consumes `@seatsonar/core`.
 - [ ] Affiliate program applications submitted.
 - [ ] Domain purchased + deployed to Vercel.
 - [ ] `packages/db` Drizzle schema.

@@ -3,7 +3,7 @@ import {
   formatPrice,
   type MarketplaceKey,
   type NormalizedListing,
-} from "@seatcheck/core";
+} from "@seatsonar/core";
 import WaitlistForm from "./waitlist-form";
 
 const MARKETPLACE_LABELS: Record<MarketplaceKey, string> = {
@@ -32,7 +32,7 @@ const EVENTS = [
   "Taylor Swift",
 ];
 
-// Illustrative event meta + listings, run through the real @seatcheck/core logic.
+// Illustrative event meta + listings, run through the real @seatsonar/core logic.
 const DEMO = {
   event: "Belgium vs Iran",
   venue: "SoFi Stadium",
@@ -70,7 +70,7 @@ export default function Home() {
               <span className="text-brand-400">Every marketplace.</span> The cheapest seat.
             </h1>
             <p className="mt-5 text-lg text-gray-300 max-w-xl">
-              Stop opening six tabs. SeatCheck compares the{" "}
+              Stop opening six tabs. SeatSonar compares the{" "}
               <strong className="text-white">real all-in price</strong> across StubHub, SeatGeek,
               TickPick, Vivid Seats and more — by section, row, and quantity — so you instantly see
               who&apos;s actually cheapest.
@@ -145,7 +145,7 @@ export default function Home() {
 
       {/* HOW IT WORKS */}
       <section id="how" className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="text-center text-3xl font-bold text-white">How SeatCheck works</h2>
+        <h2 className="text-center text-3xl font-bold text-white">How SeatSonar works</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             {
