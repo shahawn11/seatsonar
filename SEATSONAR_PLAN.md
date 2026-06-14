@@ -1,6 +1,6 @@
-# SeatSonar — Ticket Price Comparison Platform
+# SeatSonar - Ticket Price Comparison Platform
 
-> Brand: **SeatSonar** · Domain: **seatsonar.com** (whois-available as of 2026-06-14 — register + run a
+> Brand: **SeatSonar** · Domain: **seatsonar.com** (whois-available as of 2026-06-14 - register + run a
 > quick USPTO/TESS trademark check before launch). Tagline direction: "We listen to every marketplace
 > so you hear the best price." Positioning: real-time price tracking + alerts ("sonar") on all-in prices.
 > Source-of-truth planning doc. Last updated: 2026-06-14.
@@ -10,7 +10,7 @@
 ## 0. One-line pitch
 
 Stop opening 6 tabs. One search shows the cheapest **all-in** ticket price across StubHub, SeatGeek,
-TickPick, Vivid Seats, and Ticketmaster Resale for a given event / section / row-tier / quantity — with
+TickPick, Vivid Seats, and Ticketmaster Resale for a given event / section / row-tier / quantity - with
 a link to buy and price-drop alerts.
 
 **Core principle:** Our data sources and our revenue sources are the same affiliate programs. They are aligned.
@@ -20,7 +20,7 @@ a link to buy and price-drop alerts.
 ## 1. Strategy & Key Decisions
 
 - **API-first hybrid aggregator.** Lead with official/affiliate APIs (ToS-clean AND they pay us).
-  Scraping is a quarantined, kill-switchable *fallback* added only after demand is validated — NOT the foundation.
+  Scraping is a quarantined, kill-switchable *fallback* added only after demand is validated - NOT the foundation.
 - **All-in pricing is the trust moat.** Always display the true checkout price (with fees) where the
   source exposes it; flag "+est. fees" when it does not. Cheapest pre-fee ≠ cheapest at checkout.
 - **Referrer, not reseller.** No in-app checkout. We link out via affiliate links. This avoids most
@@ -45,7 +45,7 @@ a link to buy and price-drop alerts.
 ## 2. MVP Scope (30-day validation)
 
 **Build only:**
-1. SSR landing/event pages (SEO — long-tail event queries are free acquisition).
+1. SSR landing/event pages (SEO - long-tail event queries are free acquisition).
 2. Section/qty comparison table: best-price + best-value badges, all-in pricing, affiliate click-outs.
 3. 2–3 marketplaces wired (SeatGeek API + 1–2 affiliate sources).
 4. Price-drop email alerts (email capture → notify loop).
@@ -61,7 +61,7 @@ visual seat maps, generic venue-ingestion engine.
 
 ---
 
-## 3. Architecture (revised — leaner MVP)
+## 3. Architecture (revised - leaner MVP)
 
 ```
 Next.js (Vercel) ── reads ──► Neon Postgres ◄── writes ── Ingest job (GitHub Action / Vercel Cron)
@@ -72,8 +72,8 @@ Next.js (Vercel) ── reads ──► Neon Postgres ◄── writes ── In
 ```
 
 **MVP improvements over the original design:**
-- **No scraper / proxies in v1** — removes biggest cost ($50–150/mo) and biggest legal exposure during validation. Add later.
-- **No Redis in v1** — use a Postgres `pending_notifications` table + Next.js ISR caching. Add Redis only when alert volume justifies it.
+- **No scraper / proxies in v1** - removes biggest cost ($50–150/mo) and biggest legal exposure during validation. Add later.
+- **No Redis in v1** - use a Postgres `pending_notifications` table + Next.js ISR caching. Add Redis only when alert volume justifies it.
 - **Ingestion = one scheduled job** (GitHub Action cron or a single Vercel Cron route) that upserts Postgres directly. Avoids Vercel function timeout fights.
 - **Lead-source adapter is THE architecture.** `fetchListings(eventRef) → RawListing[]` makes API sources and future scrapers interchangeable; everything downstream (normalize → upsert → snapshot → alert) is source-agnostic.
 - **`ingest_runs` log table** so a silently-broken source is detected instantly.
@@ -81,14 +81,14 @@ Next.js (Vercel) ── reads ──► Neon Postgres ◄── writes ── In
 **Stack:** Next.js 14 App Router + TS + Tailwind (Vercel) · Neon serverless Postgres · Drizzle ORM ·
 Resend (email) · PostHog (analytics). Run-rate ≈ **$0–40/mo** at MVP scale.
 
-**Repo layout = Turborepo monorepo (share logic, not UI — see §11):** all framework-agnostic business
+**Repo layout = Turborepo monorepo (share logic, not UI - see §11):** all framework-agnostic business
 logic (types, marketplace adapters, normalization, all-in pricing, price-history math) lives in
 `packages/core`; `apps/web` is the Next.js app that consumes it. A future `apps/mobile` reuses
 `packages/core` untouched. This decouples the hard logic from the UI so mobile is cheap later.
 
 ---
 
-## 4. Database Schema (target — full app)
+## 4. Database Schema (target - full app)
 
 Normalize by **(event, venue, canonical_section, row_tier, quantity)**. Key tables:
 `venues`, `events`, `venue_sections`, `section_aliases` (marketplace raw label → canonical section),
@@ -104,7 +104,7 @@ Landing-phase only needs a `waitlist(email, source, created_at)` table.
 
 - **Section:** canonical `venue_sections` per venue; `section_aliases` maps each marketplace's raw label.
   Resolution order: exact alias → regex/normalize (strip "Sec/Section", zero-pad) → fuzzy (Levenshtein) w/ confidence → manual-resolve queue. Hand-seed launch venues once.
-- **Row:** bucket into tiers (front/mid/back) per section — NOT exact rows. Compare within (section, row_tier, qty).
+- **Row:** bucket into tiers (front/mid/back) per section - NOT exact rows. Compare within (section, row_tier, qty).
 - **Price:** convert to all-in where fees are known; flag estimate otherwise.
 
 ---
@@ -120,16 +120,16 @@ Landing-phase only needs a `waitlist(email, source, created_at)` table.
 
 ## 7. Revenue
 
-1. Affiliate commissions (3–10%/sale via Impact/CJ/Partnerize) — primary, day 1.
+1. Affiliate commissions (3–10%/sale via Impact/CJ/Partnerize) - primary, day 1.
 2. Alert emails → repeat monetized click-outs.
 3. Later: featured placement, all-in premium filters, API for bloggers.
-FTC: disclose affiliate links (we do — `/affiliate-disclosure`).
+FTC: disclose affiliate links (we do - `/affiliate-disclosure`).
 
 ---
 
 ## 8. Affiliate Application Notes
 
-- **You need a live, credible platform URL** — but NOT a finished product. A real domain with a
+- **You need a live, credible platform URL** - but NOT a finished product. A real domain with a
   coming-soon/waitlist page + privacy + affiliate-disclosure pages is routinely accepted.
 - Apply to SeatGeek, TickPick, Vivid, StubHub, GameTime in one sitting. Approval runs in parallel with dev.
 - SeatGeek partner program runs through their Partner Platform / Impact. Describe yourself as:
@@ -163,7 +163,7 @@ FTC: disclose affiliate links (we do — `/affiliate-disclosure`).
 
 ---
 
-## 11. Mobile Strategy — Share Logic, Not UI
+## 11. Mobile Strategy - Share Logic, Not UI
 
 **Principle:** Don't chase a single "write once, run everywhere" framework. For a SEO-dependent price
 comparison product, the part worth reusing across web and mobile is the **business logic**, NOT the UI
@@ -171,7 +171,7 @@ comparison product, the part worth reusing across web and mobile is the **busine
 
 **Why not a universal framework now:** Organic search is the #1 acquisition channel (long-tail event
 queries). Next.js SSR/SSG has the best web SEO. Expo/React-Native-Web and Flutter web both compromise
-SEO — the one thing we can't afford to lose pre-launch. So we stay on Next.js for web and decouple
+SEO - the one thing we can't afford to lose pre-launch. So we stay on Next.js for web and decouple
 logic for mobile reuse.
 
 **Structure (Turborepo monorepo):**
@@ -182,17 +182,17 @@ seatsonar/
                  normalization, all-in pricing, price-history math, best-value algo
   apps/
     web/       ← Next.js (SEO + MVP, ships NOW)
-    mobile/    ← (added later) Expo / React Native — imports packages/core unchanged
+    mobile/    ← (added later) Expo / React Native - imports packages/core unchanged
 ```
 `packages/core` ≈ 60–70% of the real engineering and is pure TS with no UI. Build the mobile UI once;
 never re-derive the hard logic.
 
 **Mobile path (web-first, decided order):**
-1. **Now:** Next.js web + PWA (installable, Web Push price-drop alerts — the real mobile prize works
+1. **Now:** Next.js web + PWA (installable, Web Push price-drop alerts - the real mobile prize works
    without going native at all).
 2. **Then, fastest to store:** **Capacitor** wraps the web app → iOS + Android in days, reuses ~100%,
    native push. Best when validated and you just want store presence.
-3. **If true-native feel is needed:** **Expo / React Native** (also TS) — rebuild UI only, reuse
+3. **If true-native feel is needed:** **Expo / React Native** (also TS) - rebuild UI only, reuse
    `packages/core`. Optionally a `Solito` monorepo to share navigation with Next.js.
 
 **Framework scorecard (for the record):**
@@ -205,7 +205,7 @@ never re-derive the hard logic.
 | Flutter | yes | Poor (canvas) | Dart | Rejected (kills SEO, not TS) |
 
 **Decision:** Stay Next.js for web; put logic in `packages/core` from day one; pick Capacitor or Expo at
-mobile time. No universal-UI commitment now — it would slow the 2–4 week launch and optimize for an
+mobile time. No universal-UI commitment now - it would slow the 2–4 week launch and optimize for an
 unvalidated app.
 
 ---

@@ -25,7 +25,7 @@ export default function AffiliateDisclosure() {
         </p>
         <p>
           These commissions help us operate SeatSonar and keep it free to use. Earning a commission
-          never changes the prices you see — we always show the prices reported by each marketplace and
+          never changes the prices you see; we always show the prices reported by each marketplace and
           highlight the cheapest all-in option, regardless of which marketplace pays us more.
         </p>
         <p>

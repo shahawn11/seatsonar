@@ -72,14 +72,14 @@ export default function Home() {
             <p className="mt-5 text-lg text-gray-300 max-w-xl">
               Stop opening six tabs. SeatSonar compares the{" "}
               <strong className="text-white">real all-in price</strong> across StubHub, SeatGeek,
-              TickPick, Vivid Seats and more — by section, row, and quantity — so you instantly see
+              TickPick, Vivid Seats and more, by section, row, and quantity, so you instantly see
               who&apos;s actually cheapest.
             </p>
 
             <div id="waitlist" className="mt-8 max-w-md">
               <WaitlistForm />
               <p className="mt-3 text-xs text-gray-500">
-                Be first in line for the World Cup. No spam — just a launch invite and price drops.
+                Be first in line for the World Cup. No spam, just a launch invite and price drops.
               </p>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function Home() {
             {
               n: "2",
               t: "We compare every marketplace",
-              d: "We pull matching listings across StubHub, SeatGeek, TickPick, Vivid Seats and more — normalized to one true all-in price.",
+              d: "We pull matching listings across StubHub, SeatGeek, TickPick, Vivid Seats and more, normalized to one true all-in price.",
             },
             {
               n: "3",
@@ -200,7 +200,7 @@ export default function Home() {
       <section className="mx-auto max-w-3xl px-6 pb-24 text-center">
         <h2 className="text-3xl font-bold text-white">Get early access</h2>
         <p className="mt-3 text-gray-300">
-          Join the waitlist and we&apos;ll invite you the moment we launch — starting with the World
+          Join the waitlist and we&apos;ll invite you the moment we launch, starting with the World
           Cup.
         </p>
         <div className="mx-auto mt-6 max-w-md">

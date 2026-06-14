@@ -1,4 +1,4 @@
-// Shared domain types — consumed by apps/web now, apps/mobile later.
+// Shared domain types, consumed by apps/web now, apps/mobile later.
 
 export type MarketplaceKey =
   | "seatgeek"
@@ -8,7 +8,7 @@ export type MarketplaceKey =
   | "ticketmaster"
   | "gametime";
 
-/** Coarse row bucket within a section — we compare by tier, not exact row. */
+/** Coarse row bucket within a section. We compare by tier, not exact row. */
 export type RowTier = "front" | "mid" | "back";
 
 /** Raw listing as returned by a marketplace adapter, before normalization. */

@@ -4,11 +4,11 @@ import "./globals.css";
 
 const SITE = "SeatSonar";
 const DESCRIPTION =
-  "Compare ticket prices across StubHub, SeatGeek, TickPick, Vivid Seats and more — all-in prices, by section and row. One search instead of six tabs.";
+  "Compare ticket prices across StubHub, SeatGeek, TickPick, Vivid Seats and more: all-in prices, by section and row. One search instead of six tabs.";
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE} — Compare ticket prices across every marketplace`,
+    default: `${SITE}: Compare ticket prices across every marketplace`,
     template: `%s · ${SITE}`,
   },
   description: DESCRIPTION,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "resale tickets compare",
   ],
   openGraph: {
-    title: `${SITE} — One search. Every marketplace. The cheapest seat.`,
+    title: `${SITE}: One search. Every marketplace. The cheapest seat.`,
     description: DESCRIPTION,
     type: "website",
   },
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   S
                 </span>
                 <span>
-                  Seat<span className="text-brand-400">Check</span>
+                  Seat<span className="text-brand-400">Sonar</span>
                 </span>
               </Link>
               <nav className="text-sm text-gray-400 flex gap-6">

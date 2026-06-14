@@ -33,7 +33,7 @@ export default function Privacy() {
         <section>
           <h2 className="text-xl font-semibold text-white">What we don&apos;t do</h2>
           <p className="mt-2">
-            We do not sell your personal information. We do not store payment card details — purchases
+            We do not sell your personal information. We do not store payment card details. Purchases
             are completed on the marketplace you click through to, under their own policies. We never
             read the contents of your email account.
           </p>

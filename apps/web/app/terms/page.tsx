@@ -23,7 +23,7 @@ export default function Terms() {
             SeatSonar displays ticket listing information aggregated from third-party marketplaces. We
             are not the seller. All purchases are completed on the third-party marketplace and are
             subject to that marketplace&apos;s terms, fees, and policies. We do not guarantee the
-            availability, accuracy, or final price of any listing — prices and inventory change
+            availability, accuracy, or final price of any listing. Prices and inventory change
             constantly.
           </p>
         </section>

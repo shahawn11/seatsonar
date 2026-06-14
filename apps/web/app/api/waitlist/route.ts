@@ -66,9 +66,9 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Nothing configured yet (local dev / pre-DB) — log so signups aren't lost silently.
+  // Nothing configured yet (local dev / pre-DB), log so signups aren't lost silently.
   if (!persisted) {
-    console.log(`[waitlist] signup (not persisted — configure DATABASE_URL or Resend): ${email}`);
+    console.log(`[waitlist] signup (not persisted; configure DATABASE_URL or Resend): ${email}`);
   }
 
   return NextResponse.json({ ok: true });
