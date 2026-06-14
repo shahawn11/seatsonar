@@ -32,20 +32,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        {/* Animated background layers */}
+        <div className="bg-aurora" aria-hidden="true" />
+        <div className="bg-grid" aria-hidden="true" />
+
         <div className="min-h-screen flex flex-col">
-          <header className="w-full border-b border-white/10">
+          <header className="sticky top-0 z-20 border-b border-white/10 bg-[#06080f]/70 backdrop-blur">
             <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
-                  S
+                <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-cyan-400 text-white shadow-[0_0_18px_-2px_rgba(34,211,238,0.7)]">
+                  <span className="live-dot" aria-hidden="true" />
                 </span>
                 <span>
-                  Seat<span className="text-brand-400">Sonar</span>
+                  Seat<span className="text-gradient">Sonar</span>
                 </span>
               </Link>
               <nav className="text-sm text-gray-400 flex gap-6">
-                <a href="#how">How it works</a>
-                <a href="#waitlist" className="text-white hover:text-brand-400">
+                <a href="#how" className="hover:text-white transition-colors">
+                  How it works
+                </a>
+                <a href="#waitlist" className="text-white hover:text-cyan-300 transition-colors">
                   Get early access
                 </a>
               </nav>
@@ -58,9 +64,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-gray-500 flex flex-col sm:flex-row gap-4 justify-between">
               <p>© {new Date().getFullYear()} SeatSonar. Not affiliated with any ticket marketplace.</p>
               <nav className="flex gap-6">
-                <Link href="/affiliate-disclosure">Affiliate Disclosure</Link>
-                <Link href="/privacy">Privacy</Link>
-                <Link href="/terms">Terms</Link>
+                <Link href="/affiliate-disclosure" className="hover:text-gray-300 transition-colors">
+                  Affiliate Disclosure
+                </Link>
+                <Link href="/privacy" className="hover:text-gray-300 transition-colors">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="hover:text-gray-300 transition-colors">
+                  Terms
+                </Link>
               </nav>
             </div>
           </footer>

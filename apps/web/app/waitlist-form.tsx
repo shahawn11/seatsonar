@@ -54,12 +54,12 @@ export default function WaitlistForm() {
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@email.com"
         aria-label="Email address"
-        className="flex-1 rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white placeholder:text-gray-500 outline-none focus:border-brand-500"
+        className="flex-1 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-white placeholder:text-gray-500 outline-none transition focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20"
       />
       <button
         type="submit"
         disabled={status === "loading"}
-        className="rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-500 disabled:opacity-60"
+        className="btn-glow rounded-xl px-5 py-3 font-semibold text-white disabled:opacity-60"
       >
         {status === "loading" ? "Joining…" : "Join waitlist"}
       </button>
