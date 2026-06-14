@@ -20,8 +20,9 @@ const MARKETPLACES = [
   "SeatGeek",
   "TickPick",
   "Vivid Seats",
-  "Ticketmaster Resale",
+  "Ticketmaster",
   "GameTime",
+  "Viagogo",
 ];
 
 const EVENTS = ["FIFA World Cup 2026", "Summer Olympics", "Super Bowl", "NBA Finals", "Concerts"];
@@ -80,8 +81,13 @@ export default function Home() {
 
           {/* DEMO COMPARISON CARD with radar motif */}
           <div className="relative flex justify-center">
-            <div className="radar pointer-events-none absolute -z-0 h-[150%] w-[150%] max-w-none opacity-70" aria-hidden="true" />
-            <div className="radar pointer-events-none absolute -z-0 h-[95%] w-[95%] opacity-60" aria-hidden="true" />
+            <div
+              className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            >
+              <span className="radar absolute inset-0 opacity-70" />
+              <span className="radar absolute inset-[24%] opacity-60" />
+            </div>
 
             <div className="rise glass glow-border relative z-10 w-full rounded-2xl p-5">
               <div className="flex items-center justify-between text-sm text-gray-400">
