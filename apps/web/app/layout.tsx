@@ -31,6 +31,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* Impact affiliate network site-ownership verification.
+            Must use the `value` attribute (not `content`), which TS's meta type
+            rejects, so the attributes are spread to emit the exact tag Impact wants. */}
+        <meta {...{ name: "impact-site-verification", value: "99cae2b3-c059-43d0-853e-8a783c8588e4" }} />
+      </head>
       <body>
         {/* Animated background layers */}
         <div className="bg-aurora" aria-hidden="true" />
